@@ -1,0 +1,7 @@
+rival,our_worst_reading_wins,ties,loses,our_best_reading_wins,ties,loses
+common order,2,7,3,7,5,0
+a few free numbers per node,2,7,3,7,3,2
+two hops,3,7,2,9,3,0
+multiple paths,6,4,2,10,2,0
+position in a plane,6,5,1,12,0,0
+"generic learner, same outside data",0,6,6,4,7,1

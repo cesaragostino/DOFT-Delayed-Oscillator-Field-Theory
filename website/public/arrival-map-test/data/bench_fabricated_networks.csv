@@ -1,0 +1,31 @@
+fabricated_network,model,arrival_time_error_factor,change_error_factor,predicted_change_growing_source_x_quiet_receiver,true_change_in_that_cell
+nothing changes,"node impedance, additive (Astra)",1.598,1.071,1.403,0.997
+nothing changes,"node impedance, multiplicative (Astra)",1.605,1.082,1.357,0.997
+nothing changes,generic adaptive link (Astra),1.613,1.071,0.991,0.997
+nothing changes,"shared history, short version (ours)",1.645,1.013,1.000,0.997
+nothing changes,floor: common order / nothing changes,1.643,1.007,1.000,0.997
+node rule (multiplies),"node impedance, additive (Astra)",1.040,1.030,1.659,1.562
+node rule (multiplies),"node impedance, multiplicative (Astra)",1.005,1.007,1.569,1.562
+node rule (multiplies),generic adaptive link (Astra),1.004,1.007,1.570,1.562
+node rule (multiplies),"shared history, short version (ours)",1.219,1.115,1.000,1.562
+node rule (multiplies),floor: common order / nothing changes,1.083,1.129,1.000,1.562
+node rule (adds),"node impedance, additive (Astra)",1.005,1.007,1.790,1.779
+node rule (adds),"node impedance, multiplicative (Astra)",1.039,1.026,1.606,1.779
+node rule (adds),generic adaptive link (Astra),1.013,1.014,1.807,1.779
+node rule (adds),"shared history, short version (ours)",1.209,1.115,1.000,1.779
+node rule (adds),floor: common order / nothing changes,1.082,1.129,1.000,1.779
+pair rule,"node impedance, additive (Astra)",2.054,1.082,3.506,0.997
+pair rule,"node impedance, multiplicative (Astra)",2.067,1.088,1.701,0.997
+pair rule,generic adaptive link (Astra),1.004,1.007,1.002,0.997
+pair rule,"shared history, short version (ours)",1.005,1.007,1.000,0.997
+pair rule,floor: common order / nothing changes,1.329,1.065,1.000,0.997
+"pair rule, all together","node impedance, additive (Astra)",1.021,1.191,,
+"pair rule, all together","node impedance, multiplicative (Astra)",1.005,1.062,,
+"pair rule, all together",generic adaptive link (Astra),1.005,1.027,,
+"pair rule, all together","shared history, short version (ours)",1.005,1.007,,
+"pair rule, all together",floor: common order / nothing changes,1.205,1.062,,
+"pair rule, by turns","node impedance, additive (Astra)",1.966,1.094,,
+"pair rule, by turns","node impedance, multiplicative (Astra)",1.964,1.225,,
+"pair rule, by turns",generic adaptive link (Astra),1.005,1.007,,
+"pair rule, by turns","shared history, short version (ours)",1.005,1.007,,
+"pair rule, by turns",floor: common order / nothing changes,1.978,1.383,,

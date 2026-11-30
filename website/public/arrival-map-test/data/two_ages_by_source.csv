@@ -1,0 +1,9 @@
+source,stage_read_from_data_up_to_t300_rule_tuned_later_on_this_stretch,receivers_with_arrival_at_both_ages,arrival_time_multiplier_t451_over_t301_median,receiver_pairs_kept_in_order_per_100
+0,gone quiet,256,1.000,99.7
+256,gone quiet,163,1.007,95.2
+232,steady,328,1.146,90.5
+355,steady,233,1.242,87.9
+189,steady,294,1.330,84.4
+130,two signals,200,17.229,87.4
+98,two signals,21,20.116,51.0
+361,steady,226,27.001,61.2

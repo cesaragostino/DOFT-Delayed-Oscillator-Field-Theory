@@ -1,0 +1,9 @@
+23ce4a5c4c25bd2785f0fa7728c7fdffc6c231bcede52e55b7262f0fec72cb71  stage reading at t 800, written before any pulse (window t 792-800)
+ae9dd4bdcc266fffe37ecd9453211dd8a45987cf5be4df35d6c9bbe5f5fb3882  slow-rhythm list, window t 792-800
+35e8d551f7996e75dac0544fc05cf9d859add1e05e29014580342849582c9b9c  slow-rhythm list at t 750 (to be judged at t 850)
+9bacf1c192e7ce3f1109759d6e696c4a7c693ef5810f31daa7548b4b71fc0ce3  slow-rhythm list at t 800 (to be judged at t 900)
+92664617bd3527c05ae3242525bdf41a106f799d0a08f4f6ea937e99cd55dcd8  stage reading at t 750 (to be judged at t 850)
+064246455584a945544af9af39145cdbfad822a5abe94fdc112c23b1eae79feb  stage reading at t 800 (to be judged at t 900)
+cabc93f15b9ea1de7a8c9f5346113a7e0a7e8241b1b8f2c193428283d8595b8f  expectations written before the bench of rival models
+233c76eb0cf695aa13442dbc0406ae4a343704f2e612096ded89e4670f5fcfa1  draw of the eight sources for the next test (30 November 2026)
+f6c1d60afcd6372c6e3a53dbadd0cfa00f28003a60852a8fc212a32cc48024d5  forecast at t 800 signed again as numbers only, without the withdrawn label (30 November 2026)

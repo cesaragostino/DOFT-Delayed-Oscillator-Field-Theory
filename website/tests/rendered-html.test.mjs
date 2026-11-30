@@ -131,6 +131,42 @@ test("publishes the November 2026 evidence review without retired claims", async
   assert.match(stylesheet, /^\.north-lede \{/m);
 });
 
+test("server-renders the unlinked Study 07 arrival-map test page", async () => {
+  const response = await render("/arrival-map-test");
+  assert.equal(response.status, 200);
+
+  const html = await response.text();
+  assert.match(html, /A test proposed by Marco Gericke — DOFT/);
+  // a draft under review: it asks not to be indexed (30 November 2026)
+  assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
+  assert.match(html, /Does the arrival map carry/);
+  assert.match(html, /Where things stand/);
+  assert.match(html, /no predictive advantage/i);
+  // exported from the notebook: 14 questions, 9 signed files, 4 figures
+  assert.equal((html.match(/<td class="k">/g) ?? []).length, 14);
+  assert.equal((html.match(/<td class="hash">/g) ?? []).length, 9);
+  for (const figure of [
+    "fig1_single_age_test",
+    "fig2_same_pulse_two_ages",
+    "fig3_arrival_map_models",
+    "fig4_bench",
+  ]) {
+    assert.match(html, new RegExp(`/arrival-map-test/figs/${figure}\\.png`));
+  }
+  // nothing unfilled, no notebook section numbers, no internal variables
+  // (unfilled marks of the source template look like {{NAME}})
+  assert.doesNotMatch(html, /__BASE__|\{\{[A-Z_]+\}\}/);
+  assert.doesNotMatch(html, /§|τ|LAZO/);
+  assert.match(html, /mailto:cesar\.agostino@gmail\.com/);
+});
+
+test("keeps the draft page unlinked from the published pages", async () => {
+  for (const pathname of ["/", "/dynamics"]) {
+    const html = await (await render(pathname)).text();
+    assert.doesNotMatch(html, /arrival-map-test/);
+  }
+});
+
 test("ships the project social preview and no disposable starter assets", async () => {
   const assets = [
     "../public/doft-social-card.jpg",
