@@ -131,14 +131,17 @@ test("publishes the November 2026 evidence review without retired claims", async
   assert.match(stylesheet, /^\.north-lede \{/m);
 });
 
-test("server-renders the unlinked Study 07 arrival-map test page", async () => {
+test("server-renders the Study 07 arrival-map test page", async () => {
   const response = await render("/arrival-map-test");
   assert.equal(response.status, 200);
 
   const html = await response.text();
   assert.match(html, /A test proposed by Marco Gericke — DOFT/);
-  // a draft under review: it asks not to be indexed (30 November 2026)
-  assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
+  // published with the permission of the author it names: indexable, and it
+  // says that the permission is not a validation of the results
+  assert.doesNotMatch(html, /<meta name="robots" content="noindex/);
+  assert.match(html, /does not imply any independent validation of DOFT/);
+  assert.doesNotMatch(html, /link pending|awaiting Marco|Draft for review/i);
   assert.match(html, /Does the arrival map carry/);
   assert.match(html, /Where things stand/);
   assert.match(html, /no predictive advantage/i);
