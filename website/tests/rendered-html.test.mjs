@@ -137,9 +137,11 @@ test("server-renders the Study 07 arrival-map test page", async () => {
 
   const html = await response.text();
   assert.match(html, /A test proposed by Marco Gericke — DOFT/);
-  // published with the permission of the author it names: indexable, and it
+  // online with the permission of the author it names, but not published
+  // yet: not linked from the overview and not indexed (4 December 2026). It
   // says that the permission is not a validation of the results
-  assert.doesNotMatch(html, /<meta name="robots" content="noindex/);
+  assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
+  assert.match(html, /Who did what/);
   assert.match(html, /does not imply any independent validation of DOFT/);
   assert.doesNotMatch(html, /link pending|awaiting Marco|Draft for review/i);
   assert.match(html, /Does the arrival map carry/);

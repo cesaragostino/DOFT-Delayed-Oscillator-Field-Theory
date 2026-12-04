@@ -11,7 +11,9 @@ import {
 import styles from "./arrival-map-test.module.css";
 
 // This page names Marco Gericke and cites his work with his permission
-// (2 December 2026). Its text, tables and figures are
+// (2 December 2026). It is online but not published yet: it is not linked
+// from the overview and it asks not to be indexed, until the author of DOFT
+// says so (4 December 2026). Its text, tables and figures are
 // exported from the Study 07 notebook (content.generated.ts); this file only
 // gives them the site's layout.
 
@@ -19,6 +21,7 @@ export const metadata: Metadata = {
   title: "A test proposed by Marco Gericke — DOFT",
   description:
     "DOFT Study 07: a prediction test proposed by Marco Gericke for the step from arrival order to geometry. First result: no predictive advantage at a single age.",
+  robots: { index: false, follow: false },
 };
 
 function Arrow() {
