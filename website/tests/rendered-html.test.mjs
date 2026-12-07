@@ -39,6 +39,7 @@ test("server-renders the DOFT research overview", async () => {
   assert.match(html, /id="repo-access"/);
   assert.match(html, /Reviewed 10 November 2026/);
   assert.match(html, /Last evidence review: 10 November 2026/);
+  assert.match(html, /Evidence tables: 7 December 2026/);
   assert.match(html, /doft-social-card\.jpg/);
   assert.match(html, /DOFT conceptual field/);
   assert.match(html, /href="\/dynamics"/);
@@ -85,7 +86,7 @@ test("publishes the November 2026 evidence review without retired claims", async
   assert.doesNotMatch(html, /The loop must be live/);
   assert.doesNotMatch(html, /LAZO|τ̇|clamp the epoch/i);
   // evidence map rendered from the exported notebook record
-  assert.match(html, /Evidence map · reviewed (<!-- -->)?10 November 2026/);
+  assert.match(html, /Evidence map · reviewed (<!-- -->)?7 December 2026/);
   assert.match(html, /Sixteen stations on the road, scored on seven criteria\./);
   assert.match(html, /href="#north"/);
   assert.match(html, /Before particles/);
@@ -94,16 +95,17 @@ test("publishes the November 2026 evidence review without retired claims", async
   assert.equal((html.match(/class="map-cell yes"/g) ?? []).length, 54 + 1);
   // the rivals table shares the "not applicable" cell: 42 cells + its own legend entry
   assert.equal((html.match(/class="map-cell na"/g) ?? []).length, 16 + 1 + 42 + 1);
-  // rivals table (the negative ledger), rendered from the exported notebook record (10 November 2026)
-  assert.match(html, /Rivals table · reviewed (<!-- -->)?10 November 2026/);
+  // rivals table (the negative ledger), rendered from the exported notebook record (7 December 2026:
+  // three cells changed since 10 November, all three against the physical reading)
+  assert.match(html, /Rivals table · reviewed (<!-- -->)?7 December 2026/);
   assert.match(html, /The same sixteen stations, against seven cheaper explanations\./);
   assert.match(html, /Neither is read without the other\./);
   assert.match(html, /they are not added into one score\./);
   assert.equal((html.match(/class="map-row rivals-row"/g) ?? []).length, 16);
-  assert.equal((html.match(/class="map-cell wins"/g) ?? []).length, 5 + 1);
-  assert.equal((html.match(/class="map-cell partial"/g) ?? []).length, 16 + 1);
+  assert.equal((html.match(/class="map-cell wins"/g) ?? []).length, 6 + 1);
+  assert.equal((html.match(/class="map-cell partial"/g) ?? []).length, 18 + 1);
   assert.equal((html.match(/class="map-cell excluded"/g) ?? []).length, 6 + 1);
-  assert.equal((html.match(/class="map-cell testing"/g) ?? []).length, 1 + 1);
+  assert.equal((html.match(/class="map-cell testing"/g) ?? []).length, 0 + 1);
   // the notebook's section numbers and notes do not travel to the page
   assert.doesNotMatch(html, /§\s?2[0-9]{2}/);
   assert.doesNotMatch(html, /a universe with no space\./);
@@ -136,7 +138,14 @@ test("server-renders the Study 07 arrival-map test page", async () => {
   assert.equal(response.status, 200);
 
   const html = await response.text();
-  assert.match(html, /A test proposed by Marco Gericke — DOFT/);
+  // the heading, the tab title and the description do not name the author
+  // of the framework or attribute the test to him: he outlined it, the
+  // design is ours (7 December 2026). The body names him, with his permission
+  assert.match(html, /<title>Does the arrival map carry geometry\? — DOFT<\/title>/);
+  assert.doesNotMatch(html, /proposed by Marco Gericke|He proposed a test/);
+  assert.match(html, /An open test, from arrival order to geometry/);
+  assert.match(html, /He did not design the test on this page\. We built it from that outline/);
+  assert.match(html, /a methodological framework by Marco Gericke/);
   // published with the permission of the author it names (7 December 2026):
   // it no longer asks not to be indexed. It says that the permission is not
   // a validation of the results
@@ -170,9 +179,10 @@ test("server-renders the Study 07 arrival-map test page", async () => {
 
 test("links the arrival-map test page from the overview", async () => {
   const html = await (await render("/")).text();
-  // in the Study 07 section and in the footer; the overview does not name
+  // in the top menu, in the Study 07 section and in the footer; the overview does not name
   // the author of the test: the page it links to does, with his own wording
-  assert.equal((html.match(/href="\/arrival-map-test\/?"/g) ?? []).length, 2);
+  assert.equal((html.match(/href="\/arrival-map-test\/?"/g) ?? []).length, 3);
+  assert.match(html, />Geometry\?</);
   assert.match(html, /Does the arrival map carry geometry\?/);
   assert.match(html, /Read the current state/);
   assert.doesNotMatch(html, /Gericke/);

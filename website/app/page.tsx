@@ -716,6 +716,7 @@ export default function Home() {
           <a href="#proposition">Theory</a>
           <a href="#evidence">Evidence</a>
           <Link href="/dynamics">Dynamics</Link>
+          <Link href="/arrival-map-test">Geometry?</Link>
           <a href="/lab/caldo3d/">τ-Lab</a>
           <a href="#program">Program</a>
           <a href="#method">Method</a>
@@ -1338,6 +1339,8 @@ export default function Home() {
               Research status: active
               <br />
               Last evidence review: 10 November 2026
+              <br />
+              Evidence tables: 7 December 2026
             </p>
             <p>
               <span>Contact</span>
