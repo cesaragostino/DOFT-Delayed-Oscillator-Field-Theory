@@ -877,6 +877,33 @@ a.study-row:focus-visible {
   font-size: 0.77rem;
 }
 
+.open-test-note {
+  display: grid;
+  grid-template-columns: 280px 1fr auto;
+  align-items: center;
+  margin-bottom: 60px;
+  padding: 28px 32px;
+  border: 1px solid var(--line-dark);
+  gap: 28px;
+}
+
+.open-test-note h3 {
+  margin: 5px 0 0;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.open-test-note > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.open-test-note .text-link {
+  white-space: nowrap;
+}
+
 .retraction-note {
   display: grid;
   grid-template-columns: 52px 280px 1fr;
@@ -1223,6 +1250,12 @@ footer {
     border-right: 0;
   }
 
+  .open-test-note {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 18px;
+  }
+
   .retraction-note {
     grid-template-columns: 46px 1fr;
   }
@@ -1351,6 +1384,10 @@ footer {
   .method-grid li:nth-child(3n) {
     min-height: 170px;
     border-right: 0;
+  }
+
+  .open-test-note {
+    padding: 24px;
   }
 
   .retraction-note {

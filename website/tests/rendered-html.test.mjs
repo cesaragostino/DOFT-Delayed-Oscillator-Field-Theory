@@ -137,18 +137,21 @@ test("server-renders the Study 07 arrival-map test page", async () => {
 
   const html = await response.text();
   assert.match(html, /A test proposed by Marco Gericke — DOFT/);
-  // online with the permission of the author it names, but not published
-  // yet: not linked from the overview and not indexed (4 December 2026). It
-  // says that the permission is not a validation of the results
-  assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
+  // published with the permission of the author it names (7 December 2026):
+  // it no longer asks not to be indexed. It says that the permission is not
+  // a validation of the results
+  assert.doesNotMatch(html, /<meta name="robots"[^>]*noindex/);
+  assert.match(html, /Version 5 · 7 December 2026/);
+  assert.match(html, /How well we read an arrival time/);
+  assert.match(html, /there is no verdict yet/);
   assert.match(html, /Who did what/);
   assert.match(html, /does not imply any independent validation of DOFT/);
   assert.doesNotMatch(html, /link pending|awaiting Marco|Draft for review/i);
   assert.match(html, /Does the arrival map carry/);
   assert.match(html, /Where things stand/);
   assert.match(html, /no predictive advantage/i);
-  // exported from the notebook: 14 questions, 9 signed files, 4 figures
-  assert.equal((html.match(/<td class="k">/g) ?? []).length, 14);
+  // exported from the notebook: 16 questions, 9 signed files, 4 figures
+  assert.equal((html.match(/<td class="k">/g) ?? []).length, 16);
   assert.equal((html.match(/<td class="hash">/g) ?? []).length, 9);
   for (const figure of [
     "fig1_single_age_test",
@@ -165,11 +168,14 @@ test("server-renders the Study 07 arrival-map test page", async () => {
   assert.match(html, /mailto:cesar\.agostino@gmail\.com/);
 });
 
-test("keeps the draft page unlinked from the published pages", async () => {
-  for (const pathname of ["/", "/dynamics"]) {
-    const html = await (await render(pathname)).text();
-    assert.doesNotMatch(html, /arrival-map-test/);
-  }
+test("links the arrival-map test page from the overview", async () => {
+  const html = await (await render("/")).text();
+  // in the Study 07 section and in the footer; the overview does not name
+  // the author of the test: the page it links to does, with his own wording
+  assert.equal((html.match(/href="\/arrival-map-test\/?"/g) ?? []).length, 2);
+  assert.match(html, /Does the arrival map carry geometry\?/);
+  assert.match(html, /Read the current state/);
+  assert.doesNotMatch(html, /Gericke/);
 });
 
 test("ships the project social preview and no disposable starter assets", async () => {

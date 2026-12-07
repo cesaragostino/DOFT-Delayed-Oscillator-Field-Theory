@@ -1006,6 +1006,25 @@ export default function Home() {
             </p>
           </div>
 
+          <div className="open-test-note">
+            <div>
+              <p className="mini-label">Open test · status page</p>
+              <h3>Does the arrival map carry geometry?</h3>
+            </div>
+            <p>
+              A prediction test for the step from arrival order to geometry.
+              The first result went against us: at a single age of the
+              network, our readings predict arrival order no better than
+              conventional controls. A second test is written and hashed; its
+              pulses have been applied and the arrivals that decide it have
+              not been opened. The page says where it stands and is updated
+              as measurements come in.
+            </p>
+            <Link className="text-link" href="/arrival-map-test">
+              Read the current state <Arrow />
+            </Link>
+          </div>
+
           <div className="evidence-list">
             {study07Findings.map((item) => (
               <article className="evidence-item" key={item.number}>
@@ -1304,6 +1323,9 @@ export default function Home() {
             <a href="#study07">
               Active study (07)
             </a>
+            <Link href="/arrival-map-test">
+              Open test: the arrival map
+            </Link>
             <a href="/lab/caldo3d/">
               τ-Lab relational map
             </a>
