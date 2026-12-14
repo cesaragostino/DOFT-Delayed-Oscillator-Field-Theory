@@ -1,0 +1,9 @@
+source,stage_drawn_on_30_november,receivers_with_a_date_at_both_ages,arrival_time_multiplier_read_median,forecast_median_ours,forecast_median_node_impedance_additive_Astra,forecast_median_node_impedance_multiplicative_Astra,forecast_median_generic_adaptive_link_Astra,forecast_floor_nothing_changes
+139,two signals,261,5.127,1.072,1.427,1.938,1.570,1.000
+213,one signal,305,2.330,1.041,1.691,1.529,1.299,1.000
+288,two signals,262,2.000,1.108,1.692,1.865,1.561,1.000
+258,steady,354,1.172,1.014,1.191,1.348,1.181,1.000
+150,steady,298,1.140,1.029,1.165,1.361,1.197,1.000
+159,gone quiet,257,1.000,1.005,1.002,1.151,1.047,1.000
+307,gone quiet,280,1.000,1.002,1.003,1.155,1.047,1.000
+226,two signals,312,0.972,1.029,1.264,1.516,1.269,1.000

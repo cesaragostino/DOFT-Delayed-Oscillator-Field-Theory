@@ -1,0 +1,10 @@
+what,t_801_three_held_out_sources,t_901_eight_sources
+pulses,3,8
+source-receiver readings,1116,2976
+dated as an arrival by the reader,937,2366
+left without a date,179,610
+internal reference: dated readings within one recording step of the reference time,928,2344
+internal reference: dated where the mark does not arrive,0,0
+internal reference: undated because the mark does not arrive within the recording,124,417
+"internal reference: undated, the mark arrives after the stretch read",1,1
+internal reference: undated although the mark arrives within the stretch read,54,192

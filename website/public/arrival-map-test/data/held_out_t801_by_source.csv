@@ -1,0 +1,7 @@
+column,source,ours,best_rival_there,best_rival_value,difference_positive_means_ours_better,range_95_low,range_95_high,outcome_for_ours,receivers_compared
+arrival times: error factor (1 = exact),213,4.2989,"node impedance, multiplicative (Astra)",2.6857,-1.6132,-1.9747,-1.2196,loses,349
+arrival times: error factor (1 = exact),288,2.6031,floor: common order,2.0818,-0.5212,-0.8188,-0.1435,loses,305
+arrival times: error factor (1 = exact),307,2.8779,generic adaptive link (Astra),1.4876,-1.3903,-1.5758,-1.1026,loses,282
+"order: receiver pairs in the order read, per 100 (50 = chance)",213,81.2885,generic adaptive link (Astra),80.6637,0.6248,0.1919,1.0818,wins,350
+"order: receiver pairs in the order read, per 100 (50 = chance)",288,74.5309,"common order, as in the first test",75.0070,-0.4761,-3.1620,2.2253,tie,305
+"order: receiver pairs in the order read, per 100 (50 = chance)",307,89.1032,generic adaptive link (Astra),87.8991,1.2040,0.2431,2.4926,wins,282

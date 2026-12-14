@@ -1014,12 +1014,14 @@ export default function Home() {
             </div>
             <p>
               A prediction test for the step from arrival order to geometry.
-              The first result went against us: at a single age of the
+              Both results so far went against us. At a single age of the
               network, our readings predict arrival order no better than
-              conventional controls. A second test is written and hashed; its
-              pulses have been applied and the arrivals that decide it have
-              not been opened. The page says where it stands and is updated
-              as measurements come in.
+              conventional controls. The second test, opened on 10 and 11
+              December 2026, showed no advantage in forecasting how the
+              arrival map changes, and a limit of our instrument: it loses
+              the arrival time in many of the pairs that slowed the most. The
+              page says where it stands and is updated as measurements come
+              in.
             </p>
             <Link className="text-link" href="/arrival-map-test">
               Read the current state <Arrow />

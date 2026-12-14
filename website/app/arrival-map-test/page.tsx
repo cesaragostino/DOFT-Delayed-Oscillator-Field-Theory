@@ -15,14 +15,15 @@ import styles from "./arrival-map-test.module.css";
 // ours, so the heading, the tab title and the description do not carry his
 // name (the author of DOFT, 7 December 2026). It is published: the overview
 // links to it and it may be indexed. It is the status of an open test and is
-// updated as measurements come in. Its text, tables and figures are exported
+// updated as measurements come in (version 6, 14 December 2026: the second
+// test has been opened). Its text, tables and figures are exported
 // from the Study 07 notebook (content.generated.ts); this file only gives
 // them the site's layout.
 
 export const metadata: Metadata = {
   title: "Does the arrival map carry geometry? — DOFT",
   description:
-    "DOFT Study 07: an open prediction test for the step from arrival order to geometry. First result: no predictive advantage at a single age. Updated as measurements come in.",
+    "DOFT Study 07: an open prediction test for the step from arrival order to geometry. Two results so far, both against us: no predictive advantage at a single age, and none for how the arrival map changes in time. Updated as measurements come in.",
 };
 
 function Arrow() {
@@ -101,8 +102,8 @@ export default function ArrivalMapTestPage() {
           </ul>
           <span>
             Only what can be observed from outside a node is used for any
-            claim here. The first result went against us, and it is reported
-            first.
+            claim here. Both results so far went against us, and they are
+            reported first.
           </span>
         </aside>
       </section>

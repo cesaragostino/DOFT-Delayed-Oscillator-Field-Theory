@@ -5,5 +5,7 @@ ae9dd4bdcc266fffe37ecd9453211dd8a45987cf5be4df35d6c9bbe5f5fb3882  slow-rhythm li
 92664617bd3527c05ae3242525bdf41a106f799d0a08f4f6ea937e99cd55dcd8  stage reading at t 750 (to be judged at t 850)
 064246455584a945544af9af39145cdbfad822a5abe94fdc112c23b1eae79feb  stage reading at t 800 (to be judged at t 900)
 cabc93f15b9ea1de7a8c9f5346113a7e0a7e8241b1b8f2c193428283d8595b8f  expectations written before the bench of rival models
-233c76eb0cf695aa13442dbc0406ae4a343704f2e612096ded89e4670f5fcfa1  draw of the eight sources for the next test (30 November 2026)
+233c76eb0cf695aa13442dbc0406ae4a343704f2e612096ded89e4670f5fcfa1  draw of the eight sources for the second test (30 November 2026)
 f6c1d60afcd6372c6e3a53dbadd0cfa00f28003a60852a8fc212a32cc48024d5  forecast at t 800 signed again as numbers only, without the withdrawn label (30 November 2026)
+b9a90696c937739609759619b497c26d037702e3dda4c543cfda6cfdb5ee5905  list of hashes of the forecasts of the eleven contenders for the held-out sources at t 801 (10 December 2026, 04:24 UTC)
+aa0fe168d8cfbf9417e32ddefd55be42461b00866fda4a2f962c034be14a381e  list of hashes of the forecasts of the change between t 801 and t 901 (10 December 2026, 17:10 UTC)

@@ -150,23 +150,30 @@ test("server-renders the Study 07 arrival-map test page", async () => {
   // it no longer asks not to be indexed. It says that the permission is not
   // a validation of the results
   assert.doesNotMatch(html, /<meta name="robots"[^>]*noindex/);
-  assert.match(html, /Version 5 · 7 December 2026/);
+  // version 6 (14 December 2026): the second test has been opened and is
+  // reported as Result 2; the page no longer says there is no verdict
+  assert.match(html, /Version 6 · 14 December 2026/);
   assert.match(html, /How well we read an arrival time/);
-  assert.match(html, /there is no verdict yet/);
+  assert.doesNotMatch(html, /there is no verdict yet|have not been opened/);
+  assert.match(html, /Result 2, on record: no advantage in time/);
+  assert.match(html, /We do not claim that our rule forecasts how the arrival map changes/);
+  assert.match(html, /We do not yet know how to measure, from outside/);
+  assert.match(html, /The files themselves are not published yet/);
   assert.match(html, /Who did what/);
   assert.match(html, /does not imply any independent validation of DOFT/);
   assert.doesNotMatch(html, /link pending|awaiting Marco|Draft for review/i);
   assert.match(html, /Does the arrival map carry/);
   assert.match(html, /Where things stand/);
   assert.match(html, /no predictive advantage/i);
-  // exported from the notebook: 16 questions, 9 signed files, 4 figures
-  assert.equal((html.match(/<td class="k">/g) ?? []).length, 16);
-  assert.equal((html.match(/<td class="hash">/g) ?? []).length, 9);
+  // exported from the notebook: 20 questions, 11 signed files, 5 figures
+  assert.equal((html.match(/<td class="k">/g) ?? []).length, 20);
+  assert.equal((html.match(/<td class="hash">/g) ?? []).length, 11);
   for (const figure of [
     "fig1_single_age_test",
     "fig2_same_pulse_two_ages",
     "fig3_arrival_map_models",
     "fig4_bench",
+    "fig5_change_read_and_forecast",
   ]) {
     assert.match(html, new RegExp(`/arrival-map-test/figs/${figure}\\.png`));
   }
