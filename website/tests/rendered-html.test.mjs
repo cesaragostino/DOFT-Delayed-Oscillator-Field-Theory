@@ -50,6 +50,20 @@ test("server-renders the DOFT research overview", async () => {
   assert.doesNotMatch(html, /codex-preview|Building your site|SkeletonPreview/i);
 });
 
+test("keeps the public viewer separate from private Lab sign-in", async () => {
+  const overview = await (await render()).text();
+  assert.match(overview, /href="\/lab\/caldo3d\/"/);
+  assert.match(overview, /href="\/doft-lab\/?"/);
+
+  const response = await render("/doft-lab");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Private research workspace/);
+  assert.match(html, /href="https:\/\/lab\.doft\.space\/"/);
+  assert.match(html, /href="mailto:cesar\.agostino@gmail\.com\?subject=DOFT/);
+  assert.doesNotMatch(html, /<(?:form|input|iframe)\b/i);
+});
+
 test("server-renders the Study 06 dynamics page", async () => {
   const response = await render("/dynamics");
   assert.equal(response.status, 200);

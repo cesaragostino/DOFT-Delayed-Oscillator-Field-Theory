@@ -170,6 +170,44 @@ a {
   color: var(--orange-dark);
 }
 
+.landing-header {
+  grid-template-columns: auto 1fr auto;
+  column-gap: 20px;
+}
+
+.landing-header nav {
+  justify-content: center;
+  gap: clamp(10px, calc(8vw - 74px), 26px);
+  font-size: clamp(0.69rem, 1.05vw, 0.75rem);
+  white-space: nowrap;
+}
+
+.landing-actions,
+.lab-link {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  white-space: nowrap;
+}
+
+.lab-link {
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 12px;
+  color: #245d57;
+  border: 1px solid #84a19a;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+}
+
+.lab-link:hover,
+.lab-link:focus-visible {
+  color: var(--white);
+  background: #245d57;
+  border-color: #245d57;
+}
+
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 0.98fr) minmax(460px, 1.02fr);
