@@ -93,8 +93,12 @@ test("publishes the November 2026 evidence review without retired claims", async
   assert.match(html, /found nothing that moves/);
   assert.match(html, /54 of 96 cells/);
   assert.match(html, /held from this page while an\s+intellectual-property review is completed/);
-  assert.match(html, /Being closed now:/);
-  assert.match(html, /Not closed:/);
+  assert.match(html, /November 2026 review/);
+  assert.match(html, /Arrival test · 14 December 2026/);
+  assert.match(html, /46 of 70 criteria have evidence and 8 of 10 stations/);
+  assert.match(html, /Operational clocks \(E7\).*?global energy balance \(E10\).*?remain unsealed/);
+  assert.match(html, /proposed test for P3/);
+  assert.doesNotMatch(html, /Being closed now:|two thirds of the stretch/);
   // held pending the intellectual-property review (owner decision, 5 November 2026)
   assert.doesNotMatch(html, /The vacuum is a regime/);
   assert.doesNotMatch(html, /The loop must be live/);

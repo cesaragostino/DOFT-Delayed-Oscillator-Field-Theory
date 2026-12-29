@@ -109,9 +109,9 @@ const study07Findings = [
         component (368 of 373); no segregation by origin was detected, with
         the caveat that only five onions sit outside the giant component. The
         bench card is measured in isolation—in the soup, the deviation from
-        the bench <em>is</em> the interaction. Being closed now: the same
-        population is being re-read over a longer life, with the instruments
-        built since, before any larger population is grown.
+        the bench <em>is</em> the interaction. In November 2026 we were
+        following this population over a longer interval before moving
+        to larger populations.
       </>
     ),
   },
@@ -156,9 +156,10 @@ const study07Findings = [
         the order is perspectival—it is not dictated by the destination’s
         impedance. What the atlas is not: a metric. Reciprocity is
         asymmetric and 11.9% of triangles violate the triangle inequality.
-        Order, yes; clean geometry, no. Not closed: whether a geometry can be
-        earned from measured response rather than from the delay map. That
-        instrument is specified and paused.
+        Can the measured response itself support a geometry? In November
+        2026 we had paused work on that instrument. The separate arrival
+        tests reported above ask how well we can predict the order and
+        timing of arrivals.
       </>
     ),
   },
@@ -261,10 +262,11 @@ const study07Findings = [
         with the sign of the kick reversed), and the numerical floor was
         measured with its own clock rather than assumed. The “bursts” that
         once looked like responses are events of the population itself—
-        present, tick for tick, in twins that were never kicked. Scope: one
-        population, five sources, one time of kick. Not closed: a second
-        population, and a dispersion relation read on this linear cone—the
-        first observable on the road to “mass”—are defined and not yet run.
+        present, tick for tick, in twins that were never kicked. This
+        result covers one population, five sources and one time of kick.
+        Two questions remain open in this record. Does the same dose
+        comparison hold in a second population? Can we measure a dispersion
+        relation on this cone? The latter is a proposed test for P3.
       </>
     ),
   },
@@ -1016,33 +1018,29 @@ export default function Home() {
               <h2>A universe with no space, measured.</h2>
             </div>
             <p>
-              Study 07 removes space as an input and keeps only delays. These
-              are the campaign’s defensible statements—including the ones that
-              had to be corrected. The search for composite structure
-              (bound “things” made of things) is so far negative, and the
-              notebook says so. Status, November 2026: the 373-onion
-              population is being read over a longer life before any larger
-              population is grown; two campaigns on small networks are sealed
-              in the notebook and held from this page while an
-              intellectual-property review is completed.
+              Study 07 starts with delays and asks whether space can emerge.
+              The ten findings below come from the November 2026 review.
+              The search for a bound composite (E3) yielded one candidate
+              without establishing that it met the criteria. Two campaigns
+              on small networks are sealed in the notebook and held from
+              this page while an intellectual-property review is completed.
             </p>
           </div>
 
           <div className="open-test-note">
             <div>
-              <p className="mini-label">Open test · status page</p>
+              <p className="mini-label">Arrival test · 14 December 2026</p>
               <h3>Does the arrival map carry geometry?</h3>
             </div>
             <p>
-              A prediction test for the step from arrival order to geometry.
-              Both results so far went against us. At a single age of the
-              network, our readings predict arrival order no better than
-              conventional controls. The second test, opened on 10 and 11
-              December 2026, showed no advantage in forecasting how the
-              arrival map changes, and a limit of our instrument: it loses
-              the arrival time in many of the pairs that slowed the most. The
-              page says where it stands and is updated as measurements come
-              in.
+              Neither test established a predictive advantage over
+              conventional controls. On held-out sources at one age our
+              rule ranked receivers slightly better but predicted arrival
+              times less accurately. It failed to predict how the map
+              changed between ages. For many of the pairs that slowed the
+              most, the detector could no longer assign an arrival time.
+              A missing time alone cannot establish whether a signal
+              reached the receiver.
             </p>
             <Link className="text-link" href="/arrival-map-test">
               Read the current state <Arrow />
@@ -1216,29 +1214,26 @@ export default function Home() {
             onions makes of itself, and only then ask whether anything in it
             behaves like a particle: something that travels, keeps an
             identity, carries a mass-like dispersion and collides. Mapping any
-            of it to known physics comes last. The two tables below are the
-            program’s own ledger, updated only by measurement: one counts what
-            has been established, the other which cheaper explanation still
-            stands. Neither is read without the other.
+            of it to known physics comes last. The first table tracks which
+            criteria have documented evidence, including negative results.
+            The second tracks which simpler explanations remain viable.
+            Neither is read without the other.
           </p>
         </div>
         <div className="north-columns">
           <div>
-            <span>Now</span>
-            <h3>Close the base before growing it</h3>
+            <span>Evidence · {evidenceMapDate}</span>
+            <h3>What the counts mean</h3>
             <p>
-              Study 07, November 2026: the 373-onion population is being read
-              over a longer life with instruments built on small networks,
-              before any larger population is grown. Two of those
-              small-network campaigns are sealed in the notebook and held
-              from this page while an intellectual-property review is
-              completed. The map stands at 54 of 96 cells: two thirds of the
-              stretch before particles is measured and sealed; the particle
-              stretch has no sealed station yet.
+              The map documents 54 of 96 cells. Before particles, 46 of 70
+              criteria have evidence and 8 of 10 stations have sealed
+              results. Operational clocks (E7) and the global energy
+              balance (E10) have measurements but remain unsealed. None
+              of the four particle stations has a sealed result.
             </p>
           </div>
           <div>
-            <span>Next</span>
+            <span>Research plan</span>
             <h3>Ask what travels</h3>
             <p>
               The particle checklist, in order: mobility (does an organization
@@ -1365,6 +1360,8 @@ export default function Home() {
               Last evidence review: 10 November 2026
               <br />
               Evidence tables: 7 December 2026
+              <br />
+              Arrival test · 14 December 2026
             </p>
             <p>
               <span>Contact</span>
