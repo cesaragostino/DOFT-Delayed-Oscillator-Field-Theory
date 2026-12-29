@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ResearchHeader, StudyFooterLinks } from "@/app/research-navigation";
 import { assetPath } from "@/lib/site";
 import {
   assetBasePlaceholder,
@@ -15,20 +15,15 @@ import styles from "./arrival-map-test.module.css";
 // ours, so the heading, the tab title and the description do not carry his
 // name (the author of DOFT, 7 December 2026). It is published: the overview
 // links to it and it may be indexed. It is the status of an open test and is
-// updated as measurements come in (version 6, 14 December 2026: the second
-// test has been opened). Its text, tables and figures are exported
-// from the Study 07 notebook (content.generated.ts); this file only gives
-// them the site's layout.
+// updated as measurements come in. The notebook supplies the report text,
+// tables and figures (content.generated.ts). The site adds navigation and
+// a dated reading guide outside that report.
 
 export const metadata: Metadata = {
   title: "Does the arrival map carry geometry? — DOFT",
   description:
-    "DOFT Study 07: an open prediction test for the step from arrival order to geometry. Two results so far, both against us: no predictive advantage at a single age, and none for how the arrival map changes in time. Updated as measurements come in.",
+    "DOFT Study 07: an open prediction test for the step from arrival order to geometry. Neither test established a predictive advantage. See the results, the limits of the arrival detector and the public data.",
 };
-
-function Arrow() {
-  return <span aria-hidden="true">↗</span>;
-}
 
 function splitQuestion(question: string): [string, string] {
   const sentence = question.charAt(0).toUpperCase() + question.slice(1);
@@ -40,7 +35,10 @@ function splitQuestion(question: string): [string, string] {
 
 export default function ArrivalMapTestPage() {
   const [lead, last] = splitQuestion(hero.question);
-  const [draftLabel, ...otherPills] = hero.pills;
+  const [reportLabel, ...otherPills] = hero.pills;
+  // Keep the editorial check attached to the report it reviews. A new
+  // notebook export must not inherit this date or this reading of the table.
+  const reviewed = reportLabel === "Version 6 · 14 December 2026";
   const html = bodyHtml.replaceAll(
     assetBasePlaceholder,
     assetPath("/arrival-map-test"),
@@ -52,32 +50,20 @@ export default function ArrivalMapTestPage() {
         <div className="page-shell status-strip-inner">
           <span>Study 07 · open test</span>
           <span className="status-strip-divider" aria-hidden="true" />
-          <span>Status of an open test, updated as results come in</span>
-          <span className="status-strip-date">{draftLabel}</span>
+          <span>{reportLabel}</span>
+          {reviewed && (
+            <span className="status-strip-date">Page reviewed 28 December 2026</span>
+          )}
         </div>
       </div>
 
-      <header className="site-header page-shell">
-        <Link className="wordmark" href="/" aria-label="DOFT home">
-          <span className="wordmark-mark" aria-hidden="true">
-            D
-          </span>
-          <span>
-            <strong>DOFT</strong>
-            <small>Delayed Oscillator Field Theory</small>
-          </span>
-        </Link>
-        <nav aria-label="Sections of this page">
-          {nav.map((item) => (
-            <a key={item.id} href={`#${item.id}`}>
-              {item.label}
-            </a>
-          ))}
-        </nav>
-        <Link className="header-link" href="/">
-          Overview <Arrow />
-        </Link>
-      </header>
+      <ResearchHeader label="Sections of this page">
+        {nav.map((item) => (
+          <a key={item.id} href={`#${item.id}`}>
+            {item.label}
+          </a>
+        ))}
+      </ResearchHeader>
 
       <section className={`page-shell ${styles.hero}`}>
         <div>
@@ -93,18 +79,30 @@ export default function ArrivalMapTestPage() {
         </div>
 
         <aside className={styles.provenance}>
-          <p>Status of this page</p>
-          <strong>{draftLabel}</strong>
+          <p>Published test report</p>
+          <strong>{reportLabel}</strong>
           <ul>
             {otherPills.map((pill) => (
               <li key={pill}>{pill}</li>
             ))}
           </ul>
           <span>
-            Only what can be observed from outside a node is used for any
-            claim here. Both results so far went against us, and they are
-            reported first.
+            We judge the predictions using only observations from outside
+            each node. The internal reference helps us check the detector.
           </span>
+          {reviewed && (
+            <div className={styles.readerNote}>
+              <p>Why a time can be missing</p>
+              At t = 901, the detector could not assign a time to 610 readings.
+              The internal reference shows that the pulse mark arrived during
+              the interval analyzed in 192 cases. In one more case it arrived
+              after that interval ended. In the remaining 417 cases it did
+              not arrive within the five recorded time units.
+              <a href="#how-well-we-read-an-arrival-time">
+                See the detector check <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          )}
         </aside>
       </section>
 
@@ -121,9 +119,10 @@ export default function ArrivalMapTestPage() {
             <strong>DOFT</strong>
             <p>{footerNote}</p>
           </div>
-          <Link href="/">Return to the overview</Link>
+          <StudyFooterLinks />
           <div className={styles.footerMeta}>
-            <p>{draftLabel}</p>
+            <p>{reportLabel}</p>
+            {reviewed && <p>Page reviewed 28 December 2026</p>}
             <p>
               <span>Contact</span>
               <a href="mailto:cesar.agostino@gmail.com">

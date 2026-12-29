@@ -64,6 +64,21 @@ test("keeps the public viewer separate from private Lab sign-in", async () => {
   assert.doesNotMatch(html, /<(?:form|input|iframe)\b/i);
 });
 
+test("keeps the Lab entry and public research links on every research page", async () => {
+  for (const path of ["/", "/dynamics", "/arrival-map-test"]) {
+    const html = await (await render(path)).text();
+    const header = html.match(/<header\b.*?<\/header>/s)?.[0] ?? "";
+    const footer = html.match(/<footer\b.*?<\/footer>/s)?.[0] ?? "";
+    const lab = header.match(/<a\b[^>]*class="lab-link"[^>]*>/g) ?? [];
+    assert.equal(lab.length, 1, path);
+    assert.match(lab[0], /href="\/doft-lab\/?"/, path);
+    assert.match(lab[0], /DOFT Lab · Private research workspace/, path);
+    assert.match(footer, /href="\/doft-lab\/?"/, path);
+    assert.doesNotMatch(html, /github\.com\/cesaragostino\/doft-study0[67]-/i, path);
+    assert.doesNotMatch(html, /href="https:\/\/lab\.doft\.space/, path);
+  }
+});
+
 test("server-renders the Study 06 dynamics page", async () => {
   const response = await render("/dynamics");
   assert.equal(response.status, 200);
@@ -79,6 +94,11 @@ test("server-renders the Study 06 dynamics page", async () => {
   assert.match(html, /causal-splitting\.png/);
   assert.match(html, /Interesting dynamics are not yet a particle theory/);
   assert.match(html, /5e2889b/);
+  assert.match(html, /href="#source-record"/);
+  assert.match(html, /id="source-record"/);
+  assert.match(html, /The full Study 06 repository is private/);
+  assert.match(html, /href="\/#repo-access"/);
+  assert.match(html, /DOFT-Delayed-Oscillator-Field-Theory\/blob\/[0-9a-f]{40}\/website\/scripts\/generate_dynamics_figures\.py"/);
   assert.match(html, /mailto:cesar\.agostino@gmail\.com/);
   assert.match(html, /AI collaborators/);
 });
@@ -171,6 +191,10 @@ test("server-renders the Study 07 arrival-map test page", async () => {
   // version 6 (14 December 2026): the second test has been opened and is
   // reported as Result 2; the page no longer says there is no verdict
   assert.match(html, /Version 6 · 14 December 2026/);
+  assert.match(html, /Page reviewed 28 December 2026/);
+  assert.match(html, /610 readings.*192 cases.*one more case.*417 cases/);
+  assert.match(html, /href="#how-well-we-read-an-arrival-time"/);
+  assert.match(html, /id="how-well-we-read-an-arrival-time"/);
   assert.match(html, /How well we read an arrival time/);
   assert.doesNotMatch(html, /there is no verdict yet|have not been opened/);
   assert.match(html, /Result 2, on record: no advantage in time/);

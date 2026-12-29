@@ -326,6 +326,10 @@
   color: var(--paper-light);
 }
 
+.sourceSection :global(.eyebrow) {
+  color: var(--orange-soft);
+}
+
 .sourceSection > div {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -334,6 +338,7 @@
 
 .sourceSection h2 {
   max-width: 650px;
+  text-wrap: balance;
   margin: 15px 0 0;
   font-family: var(--serif);
   font-size: clamp(2.4rem, 4vw, 4rem);
@@ -356,7 +361,13 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.35);
   color: var(--orange-soft);
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
+}
+
+.sourceSection a:hover,
+.sourceSection a:focus-visible {
+  color: var(--white);
+  border-color: currentColor;
 }
 
 .footer {
@@ -377,12 +388,6 @@
   color: rgba(255, 255, 255, 0.46);
   font-family: var(--mono);
   font-size: 0.57rem;
-}
-
-.footer > a {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 0.72rem;
 }
 
 .footerMeta {
@@ -513,10 +518,6 @@
   .footer {
     grid-template-columns: 1fr;
     gap: 24px;
-  }
-
-  .footer > a {
-    width: fit-content;
   }
 
   .footerMeta {

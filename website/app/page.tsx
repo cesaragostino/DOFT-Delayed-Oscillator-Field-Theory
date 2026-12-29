@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ResearchHeader } from "@/app/research-navigation";
 import {
   criteria,
   evidenceMap,
@@ -704,51 +705,16 @@ export default function Home() {
         </div>
       </div>
 
-      <header className="site-header page-shell landing-header">
-        <a className="wordmark" href="#top" aria-label="DOFT home">
-          <span className="wordmark-mark" aria-hidden="true">
-            D
-          </span>
-          <span>
-            <strong>DOFT</strong>
-            <small>Delayed Oscillator Field Theory</small>
-          </span>
-        </a>
-        <nav aria-label="Primary navigation">
-          <a href="#proposition">Theory</a>
-          <a href="#evidence">Evidence</a>
-          <Link href="/dynamics">Dynamics</Link>
-          <Link href="/arrival-map-test">Geometry?</Link>
-          <a href="/lab/caldo3d/">τ-Lab</a>
-          <a href="#program">Program</a>
-          <a href="#method">Method</a>
-          <a href="#north">North</a>
-        </nav>
-        <div className="landing-actions">
-          <a className="header-link" href="#study07">
-            Study 07
-          </a>
-          <Link
-            className="lab-link"
-            href="/doft-lab"
-            aria-label="DOFT Lab · Private research workspace"
-          >
-            <svg
-              aria-hidden="true"
-              width="14"
-              height="14"
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-            >
-              <rect x="3.5" y="8.5" width="13" height="9" rx="2" />
-              <path d="M6 8.5V6a4 4 0 0 1 8 0v2.5M10 12v2.5" />
-            </svg>
-            DOFT Lab
-          </Link>
-        </div>
-      </header>
+      <ResearchHeader home label="Primary navigation">
+        <a href="#proposition">Theory</a>
+        <a href="#evidence">Evidence</a>
+        <Link href="/dynamics">Dynamics</Link>
+        <Link href="/arrival-map-test">Geometry?</Link>
+        <a href="/lab/caldo3d/">τ-Lab</a>
+        <a href="#program">Program</a>
+        <a href="#method">Method</a>
+        <a href="#north">North</a>
+      </ResearchHeader>
 
       <section className="hero page-shell" id="top">
         <div className="hero-copy">

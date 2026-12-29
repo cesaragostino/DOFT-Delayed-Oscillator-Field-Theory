@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ResearchHeader, StudyFooterLinks } from "@/app/research-navigation";
 import { assetPath } from "@/lib/site";
 import styles from "./dynamics.module.css";
 
-const studyRepository =
-  "https://github.com/cesaragostino/doft-study06-fundamental-lock-dynamics";
-const sourceCommit =
-  "https://github.com/cesaragostino/doft-study06-fundamental-lock-dynamics/commit/5e2889b9842e251d8e31a2c3580ebfd0d1d40966";
-const sourceArtifact =
-  "https://github.com/cesaragostino/doft-study06-fundamental-lock-dynamics/blob/5e2889b9842e251d8e31a2c3580ebfd0d1d40966/artifact_estado_programa.html";
+// Pin the public plotting code to the revision that supplied the figures.
+const figureScript =
+  "https://github.com/cesaragostino/DOFT-Delayed-Oscillator-Field-Theory/blob/897772e96dd931f4485de198d6a87e0bfdad2be8/website/scripts/generate_dynamics_figures.py";
 
 export const metadata: Metadata = {
   title: "Dynamics in Depth — DOFT",
@@ -124,27 +122,13 @@ export default function DynamicsPage() {
         </div>
       </div>
 
-      <header className="site-header page-shell">
-        <Link className="wordmark" href="/" aria-label="DOFT home">
-          <span className="wordmark-mark" aria-hidden="true">
-            D
-          </span>
-          <span>
-            <strong>DOFT</strong>
-            <small>Delayed Oscillator Field Theory</small>
-          </span>
-        </Link>
-        <nav aria-label="Dynamics navigation">
-          <Link href="/">Overview</Link>
-          <Link href="/#evidence">Evidence</Link>
-          <a href="#figures">Figures</a>
-          <a href="#limits">Limits</a>
-          <Link href="/#method">Method</Link>
-        </nav>
-        <a className="header-link" href={studyRepository}>
-          Study 06 <Arrow />
-        </a>
-      </header>
+      <ResearchHeader label="Dynamics navigation">
+        <Link href="/#evidence">Evidence</Link>
+        <a href="#figures">Figures</a>
+        <a href="#limits">Limits</a>
+        <Link href="/#method">Method</Link>
+        <a href="#source-record">Sources</a>
+      </ResearchHeader>
 
       <section className={`page-shell ${styles.hero}`}>
         <div>
@@ -169,8 +153,8 @@ export default function DynamicsPage() {
             English re-renderings of the committed Study 06 artifact. No new
             fit or smoothing was added.
           </span>
-          <a href={sourceCommit}>
-            Inspect the sealed artifact commit <Arrow />
+          <a href="#source-record">
+            Figure sources and access <span aria-hidden="true">↓</span>
           </a>
         </aside>
       </section>
@@ -366,25 +350,29 @@ export default function DynamicsPage() {
         </div>
       </section>
 
-      <section className={styles.sourceSection}>
+      <section className={styles.sourceSection} id="source-record">
         <div className="page-shell">
           <div>
             <p className="eyebrow">Source record</p>
-            <h2>Read the figures with their full experimental history.</h2>
+            <h2>Where the figures come from.</h2>
           </div>
           <div>
             <p>
-              The versioned artifact includes all seven original charts,
-              retractions, method notes, and the qualitative distance map to
-              known physics. Daily logs preserve preregistration, panel
-              decisions, software receipts, and post-run verdicts.
+              These five figures use values from Study 06 revision 5e2889b,
+              reviewed on 24 July 2026. The public plotting script includes
+              the values and draws the charts in English.
             </p>
-            <a href={sourceArtifact}>
-              Open the exact source artifact <Arrow />
+            <p>
+              The full Study 06 repository is private. It preserves all seven
+              original charts, the methods, the experiment logs and the
+              retractions. We consider requests for access individually.
+            </p>
+            <a href={figureScript}>
+              View the plotting code and values on GitHub <Arrow />
             </a>
-            <a href={studyRepository}>
-              Browse the Study 06 repository <Arrow />
-            </a>
+            <Link href="/#repo-access">
+              How to request access to the research record <Arrow />
+            </Link>
           </div>
         </div>
       </section>
@@ -395,7 +383,7 @@ export default function DynamicsPage() {
             <strong>DOFT</strong>
             <p>Dynamics in depth · Study 06</p>
           </div>
-          <Link href="/">Return to the overview</Link>
+          <StudyFooterLinks />
           <div className={styles.footerMeta}>
             <p>Artifact reviewed 24 July 2026</p>
             <p>

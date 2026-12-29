@@ -208,6 +208,24 @@ a {
   border-color: #245d57;
 }
 
+.study-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+
+.study-footer-links a {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.72rem;
+}
+
+.study-footer-links a:hover,
+.study-footer-links a:focus-visible {
+  color: var(--orange-soft);
+  border-color: currentColor;
+}
+
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 0.98fr) minmax(460px, 1.02fr);
